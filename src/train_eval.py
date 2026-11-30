@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+import shutil
 import time
 from pathlib import Path
 from typing import Any, Sequence
@@ -367,3 +368,19 @@ def summarize_multiseed_results(seed_runs: list[dict[str, Any]]) -> dict[str, An
         "summary_formatted": summary_stats,
         "summary_numeric": numeric_stats,
     }
+
+
+def backup_checkpoint_to_drive(
+    checkpoint_path: str | Path,
+    drive_dir: str | Path = "/content/drive/MyDrive/koa_checkpoints",
+) -> Path | None:
+    """Copy a saved checkpoint to Google Drive if Drive is mounted in Colab."""
+    drive_root = Path("/content/drive/MyDrive")
+    src_path = Path(checkpoint_path)
+    if not drive_root.is_dir() or not src_path.is_file():
+        return None
+    dest_dir = Path(drive_dir)
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dest_path = dest_dir / src_path.name
+    shutil.copy2(src_path, dest_path)
+    return dest_path

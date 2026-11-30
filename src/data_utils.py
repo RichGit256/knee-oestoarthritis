@@ -451,3 +451,43 @@ def check_duplicates_and_leakage(
         "within_split_md5_df": md5_within_dups.drop(columns=["phash_u64"], errors="ignore"),
         "within_split_phash_df": phash_within_dups.drop(columns=["phash_u64"], errors="ignore"),
     }
+
+
+def extract_patient_id(filename: str) -> str:
+    """Extract the leading numeric OAI patient ID prefix from a radiograph filename."""
+    stem = Path(str(filename)).stem
+    digits: list[str] = []
+    for ch in stem:
+        if ch.isdigit():
+            digits.append(ch)
+        else:
+            break
+    return "".join(digits) if digits else stem[:7]
+
+
+def verify_cross_split_patient_overlap(pairs_df: pd.DataFrame) -> dict[str, Any]:
+    """Programmatically verify patient ID overlap across all flagged pHash pairs."""
+    if pairs_df.empty:
+        return {
+            "total_pairs": 0,
+            "same_patient_pairs": 0,
+            "overlap_pct": 0.0,
+            "distinct_patient_pairs": 0,
+            "flagged_same_patient_df": pairs_df.copy(),
+        }
+
+    checked_df = pairs_df.copy()
+    checked_df["patient_a"] = checked_df["file_a"].map(extract_patient_id)
+    checked_df["patient_b"] = checked_df["file_b"].map(extract_patient_id)
+    checked_df["same_patient"] = checked_df["patient_a"] == checked_df["patient_b"]
+    same_df = checked_df[checked_df["same_patient"]].copy()
+
+    total = len(checked_df)
+    n_same = len(same_df)
+    return {
+        "total_pairs": total,
+        "same_patient_pairs": n_same,
+        "overlap_pct": (n_same / total) * 100.0,
+        "distinct_patient_pairs": total - n_same,
+        "flagged_same_patient_df": same_df,
+    }

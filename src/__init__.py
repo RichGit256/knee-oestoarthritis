@@ -6,6 +6,8 @@ from src.data_utils import (
     collect_dataset_records,
     compute_dataset_summary,
     discover_dataset_root,
+    extract_patient_id,
+    verify_cross_split_patient_overlap,
 )
 from src.datasets import (
     IMAGENET_MEAN,
@@ -38,6 +40,7 @@ from src.preprocessing import (
 )
 from src.train_eval import (
     OrdinalCrossEntropyLoss,
+    backup_checkpoint_to_drive,
     compute_class_weights,
     evaluate_model,
     resolve_device,
@@ -70,6 +73,7 @@ __all__ = [
     "KOAPreprocessingTransform",
     "OrdinalCrossEntropyLoss",
     "apply_clahe_luminance",
+    "backup_checkpoint_to_drive",
     "build_differential_optimizer",
     "build_efficientnet_b0",
     "build_master_comparison_table",
@@ -86,6 +90,7 @@ __all__ = [
     "crop_knee_joint_region",
     "discover_dataset_root",
     "evaluate_model",
+    "extract_patient_id",
     "format_overall_metrics_table",
     "format_per_class_metrics_table",
     "get_gradcam_target_layer",
@@ -104,4 +109,5 @@ __all__ = [
     "set_reproducibility",
     "summarize_multiseed_results",
     "train_model",
+    "verify_cross_split_patient_overlap",
 ]
