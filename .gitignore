@@ -1,0 +1,23 @@
+# Dataset and large artifacts
+data/
+checkpoints/
+*.pth
+*.pt
+*.html
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
